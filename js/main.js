@@ -14,95 +14,95 @@ const KATHA_CONFIG = {
   generalEnquiryMessage: "Hello Katha Kids! I loved your collection and would like to see your catalogue."
 };
 
-// 6. Featured Products Data Store (Easily editable by user)
+// 6. Featured Products Data Store (Inspired by Ikrooi & Peekaboo Baby Organics)
 const FEATURED_PRODUCTS = [
   {
     id: "prod-1",
-    name: "Gulab Gota Chanderi Kurta Set",
-    category: "Ethnic / Festive",
-    price: 1850,
-    tag: "Festive",
-    tagClass: "tag-festive",
+    name: "Hakoba Cotton Ruffle Frock",
+    category: "Girls · Organic Cotton",
+    price: 1650,
+    tag: "Bestseller",
+    tagClass: "tag-bestseller",
     imagePrimary: "assets/images/prod-1a.jpg",
     imageHover: "assets/images/prod-1b.jpg",
-    description: "Handcrafted pure chanderi kurta with delicate gotta patti work and soft mulmul lining for toddlers."
+    description: "Handpicked breathable hakoba cotton frock with delicate ruffle sleeves and soft mulmul lining."
   },
   {
     id: "prod-2",
-    name: "Neelkanth Linen Nehru Jacket & Kurta",
-    category: "Festive Boys",
-    price: 2199,
+    name: "Trafalgar Classic Stripe Shirt Set",
+    category: "Boys · Korean Fit",
+    price: 1899,
     tag: "New",
     tagClass: "tag-new",
     imagePrimary: "assets/images/prod-2a.jpg",
     imageHover: "assets/images/prod-2b.jpg",
-    description: "Breathable royal indigo linen jacket paired with organic cotton slub kurta for little princes."
+    description: "Smart casual striped linen-cotton shirt paired with relaxed comfort shorts for effortless play."
   },
   {
     id: "prod-3",
-    name: "Chandani Muslin Tiered Frock",
+    name: "Charlotte Floral Muslin Dress",
     category: "Girls Party Wear",
-    price: 1650,
-    tag: "Bestseller",
-    tagClass: "tag-bestseller",
+    price: 1750,
+    tag: "100% Muslin",
+    tagClass: "tag-organic",
     imagePrimary: "assets/images/prod-3a.jpg",
     imageHover: "assets/images/prod-3b.jpg",
-    description: "Airy muslin frock with whimsical fairy flutter sleeves and delicate gold accents."
+    description: "Airy organic muslin dress with whimsical flutter sleeves and gentle elasticated bodice."
   },
   {
     id: "prod-4",
-    name: "Mishri Organic Cotton Baby Romper",
+    name: "Hello World Organic Romper & Cap",
     category: "Newborn (0–12M)",
-    price: 990,
+    price: 1090,
     tag: "100% Organic",
     tagClass: "tag-organic",
     imagePrimary: "assets/images/prod-4a.jpg",
     imageHover: "assets/images/prod-4b.jpg",
-    description: "Ultra-gentle GOTS certified organic cotton romper with easy snap buttons for quick diaper changes."
+    description: "Ultra-gentle bamboo-cotton romper with matching cap and easy snap buttons for tender skin."
   },
   {
     id: "prod-5",
-    name: "Saawan Blockprint Summer Co-ord Set",
+    name: "Pup Striped Summer Co-ord Set",
     category: "Casual Everyday",
-    price: 1450,
-    tag: "Hand Blockprint",
+    price: 1390,
+    tag: "Korean Fit",
     tagClass: "tag-new",
     imagePrimary: "assets/images/prod-5a.jpg",
     imageHover: "assets/images/prod-5b.jpg",
-    description: "Artisan hand-blockprinted breathable short-and-shirt set designed for endless play."
+    description: "Playful matching top-and-shorts co-ord set in combed cotton designed for all-day movement."
   },
   {
     id: "prod-6",
-    name: "Titli Embroidered Organza Dress",
-    category: "Girls (4–7Y)",
-    price: 2450,
-    tag: "Festive",
+    name: "Hop Lil Bunny Corduroy Dungaree",
+    category: "Toddlers (1–3Y)",
+    price: 1950,
+    tag: "Trending",
     tagClass: "tag-festive",
     imagePrimary: "assets/images/prod-6a.jpg",
     imageHover: "assets/images/prod-6b.jpg",
-    description: "Celebration-ready pastel lavender organza dress with embroidered butterfly motifs and soft satin underlay."
+    description: "Adorable bunny-pocket overall dungaree with adjustable straps and soft cotton inner tee."
   },
   {
     id: "prod-7",
-    name: "Lori Cloud-Soft Cotton Sleepsuit",
+    name: "Ted Moonlight Bamboo Sleepsuit",
     category: "Sleep & Comfort",
     price: 1150,
     tag: "Cloud Soft",
     tagClass: "tag-organic",
     imagePrimary: "assets/images/prod-7a.jpg",
     imageHover: "assets/images/prod-7b.jpg",
-    description: "Bedtime perfection made with combed Indian cotton, tagless seams, and calming bedtime prints."
+    description: "Bedtime perfection made with breathable bamboo-cotton, tagless seams, and two-way zip."
   },
   {
     id: "prod-8",
-    name: "Kesariya Bandhani Angrakha Dhoti Set",
+    name: "Kesariya Mulmul Festive Kurta Set",
     category: "Festive / Ethnic",
     price: 1999,
     tag: "Festive",
     tagClass: "tag-festive",
     imagePrimary: "assets/images/prod-8a.jpg",
     imageHover: "assets/images/prod-8b.jpg",
-    description: "Traditional Jaipuri bandhani angrakha with adjustable ties and pre-stitched comfort dhoti."
+    description: "Feather-light festive kurta set with pure mulmul lining so little ones can celebrate freely."
   }
 ];
 

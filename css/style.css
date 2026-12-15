@@ -2088,3 +2088,264 @@ button {
     box-sizing: border-box !important;
   }
 }
+
+/* ========================================================
+   MOBILE COMPACT CONTAINER & CARD REFINEMENTS (<= 768px)
+   ======================================================== */
+@media (max-width: 768px) {
+  .section {
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+
+  .section-header-center {
+    margin-bottom: 24px;
+  }
+
+  .section-title {
+    font-size: 1.85rem;
+    margin-bottom: 8px;
+  }
+
+  .section-subtitle {
+    font-size: 0.92rem;
+  }
+
+  /* Hero compact mobile fit */
+  .hero-section {
+    min-height: auto;
+    padding-top: 96px;
+    padding-bottom: 56px;
+  }
+
+  .hero-headline {
+    font-size: 2.35rem;
+    margin-bottom: 14px;
+  }
+
+  .hero-subline {
+    font-size: 0.96rem;
+    margin-bottom: 24px;
+  }
+
+  .hero-visual {
+    height: 270px;
+  }
+
+  .hero-card-1 {
+    width: 145px;
+    height: 195px;
+  }
+
+  .hero-card-2 {
+    width: 140px;
+    height: 185px;
+  }
+
+  .hero-card-3 {
+    width: 120px;
+    height: 155px;
+  }
+
+  /* Promise Strip compact */
+  .promise-strip {
+    padding: 28px 0;
+  }
+
+  .promise-grid {
+    gap: 14px;
+  }
+
+  .promise-item {
+    padding: 4px 6px;
+    gap: 10px;
+  }
+
+  .promise-icon-wrap {
+    width: 40px;
+    height: 40px;
+  }
+
+  .promise-title {
+    font-size: 1rem;
+  }
+
+  .promise-desc {
+    font-size: 0.78rem;
+  }
+
+  /* Age Cards compact carousel */
+  .age-card {
+    flex: 0 0 64%;
+    max-width: 240px;
+  }
+
+  .age-card-img-wrap {
+    height: 185px;
+  }
+
+  .age-card-info {
+    padding: 14px;
+  }
+
+  .age-group-title {
+    font-size: 1.25rem;
+  }
+
+  .age-group-desc {
+    font-size: 0.82rem;
+    margin-bottom: 10px;
+  }
+
+  /* Category Tiles compact 2-col */
+  .cat-grid {
+    gap: 12px;
+  }
+
+  .cat-tile {
+    height: 165px;
+    border-radius: var(--radius-md);
+  }
+
+  .cat-tile-overlay {
+    padding: 14px;
+  }
+
+  .cat-tile-name {
+    font-size: 1.15rem;
+  }
+
+  .cat-tile-count {
+    font-size: 0.75rem;
+  }
+
+  /* Product Cards compact 2-col */
+  .products-grid {
+    gap: 12px;
+  }
+
+  .product-card {
+    border-radius: var(--radius-md);
+  }
+
+  .product-tag {
+    top: 8px;
+    left: 8px;
+    padding: 3px 9px;
+    font-size: 0.72rem;
+  }
+
+  .product-info {
+    padding: 12px;
+  }
+
+  .product-cat {
+    font-size: 0.7rem;
+  }
+
+  .product-name {
+    font-size: 1rem;
+    margin-bottom: 4px;
+  }
+
+  .product-price {
+    font-size: 1rem;
+  }
+
+  .product-enquire-btn {
+    padding: 8px 10px;
+    font-size: 0.76rem;
+    min-height: 38px;
+  }
+
+  /* Festive Banner compact */
+  .festive-banner-section {
+    padding: 48px 0;
+  }
+
+  .festive-title {
+    font-size: 1.95rem;
+    margin-bottom: 12px;
+  }
+
+  .festive-desc {
+    font-size: 0.95rem;
+    margin-bottom: 22px;
+  }
+
+  .festive-image-wrap img {
+    height: 240px;
+  }
+
+  .festive-card-accent {
+    bottom: 12px;
+    right: 12px;
+    padding: 10px 14px;
+    font-size: 0.9rem;
+  }
+
+  /* Story Chapters compact */
+  .story-track {
+    gap: 24px;
+  }
+
+  .story-chapter,
+  .story-chapter.reverse {
+    padding: 20px;
+    gap: 20px;
+    border-radius: var(--radius-md);
+  }
+
+  .chapter-title {
+    font-size: 1.55rem;
+    margin-bottom: 10px;
+  }
+
+  .chapter-text {
+    font-size: 0.92rem;
+    margin-bottom: 14px;
+  }
+
+  .chapter-quote {
+    font-size: 1rem;
+  }
+
+  .story-chapter-visual {
+    height: 200px;
+  }
+
+  /* Testimonials compact */
+  .testimonial-card {
+    flex: 0 0 80%;
+    max-width: 290px;
+    padding: 22px 18px;
+  }
+
+  .testimonial-text {
+    font-size: 1.02rem;
+    margin-bottom: 16px;
+  }
+
+  /* Newsletter & Footer compact */
+  .newsletter-section {
+    padding: 48px 0;
+  }
+
+  .newsletter-box {
+    padding: 28px 18px;
+  }
+
+  .newsletter-title {
+    font-size: 1.7rem;
+  }
+
+  .site-footer {
+    padding-top: 64px;
+    padding-bottom: 28px;
+  }
+
+  .footer-grid {
+    gap: 24px;
+    margin-bottom: 36px;
+  }
+}
