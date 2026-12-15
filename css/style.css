@@ -2505,3 +2505,48 @@ button {
     text-align: center;
   }
 }
+
+/* Ultra-compact & eye-grabbing Brand Promise Strip on mobile */
+@media (max-width: 768px) {
+  .promise-strip {
+    padding: 16px 0;
+    background: linear-gradient(180deg, #FFFFFF 0%, var(--color-cream-soft) 100%);
+  }
+
+  .promise-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  .promise-item {
+    background: var(--color-white);
+    border: 1px solid rgba(217, 183, 126, 0.45);
+    border-radius: var(--radius-sm);
+    padding: 8px 10px;
+    gap: 8px;
+    box-shadow: 0 3px 10px rgba(2, 6, 56, 0.04);
+  }
+
+  .promise-icon-wrap {
+    width: 32px;
+    height: 32px;
+    background: var(--color-navy);
+    color: var(--color-gold);
+    border-color: var(--color-gold);
+  }
+
+  .promise-icon-wrap svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .promise-title {
+    font-size: 0.88rem;
+    margin-bottom: 0;
+  }
+
+  .promise-desc {
+    font-size: 0.68rem;
+    line-height: 1.2;
+  }
+}
