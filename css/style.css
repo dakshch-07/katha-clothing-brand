@@ -2380,3 +2380,64 @@ button {
     margin-bottom: 36px;
   }
 }
+
+/* ========================================================
+   DEDICATED SUBPAGE HERO & FILTER PILLS
+   ======================================================== */
+.subpage-hero {
+  background-color: var(--color-navy);
+  color: var(--color-cream);
+  padding: 140px 0 64px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.subpage-hero .section-title {
+  color: var(--color-cream);
+  margin-bottom: 12px;
+}
+
+.subpage-hero .section-subtitle {
+  color: rgba(246, 231, 204, 0.8);
+}
+
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 36px;
+}
+
+.filter-pill {
+  padding: 8px 18px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border-light);
+  background: var(--color-white);
+  color: var(--color-navy);
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: all var(--transition-fast);
+}
+
+.filter-pill:hover,
+.filter-pill.active {
+  background: var(--color-navy);
+  color: var(--color-cream);
+  border-color: var(--color-navy);
+}
+
+@media (max-width: 768px) {
+  .subpage-hero {
+    padding: 108px 0 40px;
+  }
+  .filter-pills {
+    gap: 8px;
+    margin-bottom: 24px;
+  }
+  .filter-pill {
+    padding: 6px 14px;
+    font-size: 0.8rem;
+  }
+}
