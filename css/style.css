@@ -2173,88 +2173,120 @@ button {
     font-size: 0.78rem;
   }
 
-  /* Age Cards compact carousel */
+  /* Age Cards compact 2x2 grid (half-size) */
+  .age-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    overflow-x: visible;
+    padding: 0;
+    margin: 0;
+  }
+
   .age-card {
-    flex: 0 0 64%;
-    max-width: 240px;
+    flex: none;
+    max-width: 100%;
+    border-radius: var(--radius-md);
   }
 
   .age-card-img-wrap {
-    height: 185px;
+    height: 115px;
+  }
+
+  .age-badge {
+    top: 8px;
+    left: 8px;
+    font-size: 0.7rem;
+    padding: 2px 8px;
   }
 
   .age-card-info {
-    padding: 14px;
+    padding: 10px;
   }
 
   .age-group-title {
-    font-size: 1.25rem;
+    font-size: 1.05rem;
+    margin-bottom: 2px;
   }
 
   .age-group-desc {
-    font-size: 0.82rem;
-    margin-bottom: 10px;
+    display: none;
   }
 
-  /* Category Tiles compact 2-col */
+  .age-card-link {
+    font-size: 0.8rem;
+  }
+
+  /* Category Tiles compact 2-col (half-size) */
   .cat-grid {
-    gap: 12px;
+    gap: 10px;
   }
 
   .cat-tile {
-    height: 165px;
+    height: 120px;
     border-radius: var(--radius-md);
   }
 
   .cat-tile-overlay {
-    padding: 14px;
+    padding: 10px;
   }
 
   .cat-tile-name {
-    font-size: 1.15rem;
+    font-size: 1rem;
   }
 
   .cat-tile-count {
-    font-size: 0.75rem;
+    font-size: 0.68rem;
   }
 
-  /* Product Cards compact 2-col */
+  /* Product Cards compact 2-col (half-size) */
   .products-grid {
-    gap: 12px;
+    gap: 10px;
   }
 
   .product-card {
     border-radius: var(--radius-md);
   }
 
+  .product-img-wrap {
+    aspect-ratio: 1 / 1;
+  }
+
   .product-tag {
-    top: 8px;
-    left: 8px;
-    padding: 3px 9px;
-    font-size: 0.72rem;
+    top: 6px;
+    left: 6px;
+    padding: 2px 7px;
+    font-size: 0.65rem;
   }
 
   .product-info {
-    padding: 12px;
+    padding: 8px 10px;
   }
 
   .product-cat {
-    font-size: 0.7rem;
+    font-size: 0.62rem;
+    margin-bottom: 2px;
   }
 
   .product-name {
-    font-size: 1rem;
-    margin-bottom: 4px;
+    font-size: 0.88rem;
+    margin-bottom: 2px;
+    line-height: 1.2;
   }
 
   .product-price {
-    font-size: 1rem;
+    font-size: 0.88rem;
+  }
+
+  .product-enquire-overlay {
+    margin-top: 6px;
   }
 
   .product-enquire-btn {
-    padding: 8px 10px;
-    font-size: 0.76rem;
-    min-height: 38px;
+    padding: 6px 8px;
+    font-size: 0.68rem;
+    min-height: 32px;
+    gap: 4px;
   }
 
   /* Festive Banner compact */
