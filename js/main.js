@@ -126,6 +126,7 @@ document.addEventListener("DOMContentLoaded", () => {
   setupAnimations();
   setupWhatsAppLinks();
   setupSmartSearch();
+  setupProductDetailPage();
 });
 
 /* ========================================================
@@ -143,8 +144,10 @@ function renderFeaturedProducts() {
       <div class="product-card" data-product-id="${prod.id}">
         <div class="product-img-wrap">
           <span class="product-tag ${prod.tagClass}">${prod.tag}</span>
-          <img src="${prod.imagePrimary}" alt="${prod.name}" class="product-img product-img-primary" loading="lazy" />
-          <img src="${prod.imageHover}" alt="${prod.name} back view" class="product-img product-img-hover" loading="lazy" />
+          <a href="product.html?id=${prod.id}" aria-label="View ${prod.name}">
+            <img src="${prod.imagePrimary}" alt="${prod.name}" class="product-img product-img-primary" loading="lazy" />
+            <img src="${prod.imageHover}" alt="${prod.name} back view" class="product-img product-img-hover" loading="lazy" />
+          </a>
           <div class="product-enquire-overlay">
             <a href="${waLink}" target="_blank" rel="noopener noreferrer" class="product-enquire-btn">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
@@ -156,7 +159,7 @@ function renderFeaturedProducts() {
         </div>
         <div class="product-info">
           <div class="product-cat">${prod.category}</div>
-          <h3 class="product-name">${prod.name}</h3>
+          <h3 class="product-name"><a href="product.html?id=${prod.id}">${prod.name}</a></h3>
           <div class="product-price">${formatINR(prod.price)}</div>
         </div>
       </div>
@@ -541,14 +544,13 @@ function setupSmartSearch() {
   function renderItems(items, labelText) {
     if (labelEl) labelEl.textContent = labelText;
     resultsEl.innerHTML = items.map(prod => {
-      const msg = `${KATHA_CONFIG.defaultEnquiryMessage}*${prod.name}* (${formatINR(prod.price)}).`;
       return `
-        <a href="${getWhatsAppLink(msg)}" target="_blank" rel="noopener noreferrer" class="search-result-item">
+        <a href="product.html?id=${prod.id}" class="search-result-item">
           <img src="${prod.imagePrimary}" alt="${prod.name}" loading="lazy">
           <div class="search-result-meta">
             <h4>${prod.name}</h4>
             <p>${prod.category} · ${formatINR(prod.price)}</p>
-            <span class="search-result-wa">Enquire on WhatsApp →</span>
+            <span class="search-result-wa">View Details →</span>
           </div>
         </a>
       `;
@@ -603,6 +605,86 @@ function setupSmartSearch() {
     chip.addEventListener("click", () => {
       input.value = chip.dataset.query || chip.textContent;
       runSearch(input.value);
+    });
+  });
+}
+
+/* ========================================================
+   DYNAMIC PRODUCT DETAIL PAGE RENDERER (product.html)
+   ======================================================== */
+function setupProductDetailPage() {
+  const container = document.getElementById("productDetailContainer");
+  if (!container) return;
+
+  const params = new URLSearchParams(window.location.search);
+  const id = params.get("id");
+  const prod = FEATURED_PRODUCTS.find(p => p.id === id) || FEATURED_PRODUCTS[0];
+  if (!prod) return;
+
+  document.title = `${prod.name} | कथा (Katha) Kids Fashion`;
+
+  let selectedSize = "2–3 Years";
+  const sizes = ["1–2 Years", "2–3 Years", "3–4 Years", "4–5 Years", "5–6 Years"];
+
+  function getWaUrl() {
+    const msg = `${KATHA_CONFIG.defaultEnquiryMessage}*${prod.name}* (Size: ${selectedSize}, Price: ${formatINR(prod.price)}). Please share availability!`;
+    return getWhatsAppLink(msg);
+  }
+
+  container.innerHTML = `
+    <div class="product-detail-grid">
+      <div class="pd-gallery">
+        <img src="${prod.imagePrimary}" alt="${prod.name}" class="pd-main-img" id="pdMainImg">
+        <div class="pd-thumbs">
+          <img src="${prod.imagePrimary}" alt="${prod.name} view 1" class="pd-thumb active" data-src="${prod.imagePrimary}">
+          <img src="${prod.imageHover}" alt="${prod.name} view 2" class="pd-thumb" data-src="${prod.imageHover}">
+        </div>
+      </div>
+
+      <div class="pd-info">
+        <span class="product-tag ${prod.tagClass}" style="position:static; display:inline-block;">${prod.tag}</span>
+        <div class="product-cat" style="margin-top:10px;">${prod.category}</div>
+        <h1 class="pd-title">${prod.name}</h1>
+        <div class="pd-price">${formatINR(prod.price)}</div>
+        <p class="pd-desc">${prod.description} Crafted with breathable, skin-friendly natural yarns, tagless seams, and a comfort-first fit tailored for little girls aged 1–6 years.</p>
+
+        <span class="pd-size-label">Select Age / Size:</span>
+        <div class="pd-sizes" id="pdSizes">
+          ${sizes.map(s => `<button type="button" class="pd-size-pill ${s === selectedSize ? 'active' : ''}" data-size="${s}">${s}</button>`).join("")}
+        </div>
+
+        <a href="${getWaUrl()}" target="_blank" rel="noopener noreferrer" class="btn btn-gold" id="pdWaBtn" style="width:100%;">
+          <span>Enquire / Order on WhatsApp</span>
+        </a>
+
+        <div class="pd-specs">
+          <div>✦ <strong>Fabric:</strong> 100% Pure Organic Cotton / Mulmul Lining</div>
+          <div>✦ <strong>Comfort:</strong> Zero scratchy tags, breathable all-day weave</div>
+          <div>✦ <strong>Care:</strong> Gentle handwash or cold machine wash</div>
+          <div>✦ <strong>Packaging:</strong> Delivered in Katha's keepsake gift box ♡</div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  // Thumbnail switcher
+  const mainImg = document.getElementById("pdMainImg");
+  container.querySelectorAll(".pd-thumb").forEach(thumb => {
+    thumb.addEventListener("click", () => {
+      mainImg.src = thumb.dataset.src;
+      container.querySelectorAll(".pd-thumb").forEach(t => t.classList.remove("active"));
+      thumb.classList.add("active");
+    });
+  });
+
+  // Size selector
+  const waBtn = document.getElementById("pdWaBtn");
+  container.querySelectorAll(".pd-size-pill").forEach(pill => {
+    pill.addEventListener("click", () => {
+      selectedSize = pill.dataset.size;
+      container.querySelectorAll(".pd-size-pill").forEach(p => p.classList.remove("active"));
+      pill.classList.add("active");
+      waBtn.href = getWaUrl();
     });
   });
 }
