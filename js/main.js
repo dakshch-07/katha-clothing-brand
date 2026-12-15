@@ -331,14 +331,13 @@ function setupAnimations() {
   gsap.registerPlugin(ScrollTrigger);
 
   const isReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (isReducedMotion) return;
-
-  // On mobile devices, ensure cards are immediately visible and not delayed by scroll triggers
-  if (window.innerWidth <= 991) {
-    document.querySelectorAll('.age-card, .product-card, .cat-tile, .story-chapter').forEach(el => {
+  // On mobile/low-RAM devices (<= 991px), keep scrolling 100% native with zero ScrollTrigger/infinite-loop overhead
+  if (isReducedMotion || window.innerWidth <= 991) {
+    document.querySelectorAll('.age-card, .product-card, .cat-tile, .story-chapter, .promise-item').forEach(el => {
       el.style.opacity = '1';
       el.style.transform = 'none';
     });
+    return;
   }
 
   // 1. Hero floating cards (infinite subtle floating)
