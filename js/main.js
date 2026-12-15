@@ -181,42 +181,15 @@ function setupPreloader() {
 
   document.body.classList.add("no-scroll");
 
-  // Step 1: "कथा" gently fades and lifts up
-  tl.to(".loader-wordmark", {
+  // Step 1: Exact original logo gently fades and lifts up
+  tl.to(".loader-logo-img", {
     opacity: 1,
     y: 0,
-    duration: 0.6,
+    duration: 0.7,
     ease: "power2.out"
   })
-  // Step 2: Baby elephant pops up over wordmark with a soft bounce
-  .to(".loader-elephant", {
-    opacity: 1,
-    scale: 1,
-    y: 0,
-    duration: 0.5,
-    ease: "back.out(2)"
-  }, "-=0.2")
-  // Step 3: Elephant gives a cute playful wiggle/wave
-  .to(".loader-elephant", {
-    rotation: 10,
-    duration: 0.15,
-    yoyo: true,
-    repeat: 3,
-    ease: "sine.inOut"
-  })
-  // Step 4: Tagline and Kids Fashion line fade in
-  .to(".loader-tagline", {
-    opacity: 1,
-    duration: 0.4,
-    ease: "power2.out"
-  }, "-=0.2")
-  .to(".loader-kids-line", {
-    opacity: 1,
-    duration: 0.4,
-    ease: "power2.out"
-  }, "-=0.3")
   // Pause briefly for parent to take in the brand beauty
-  .to({}, { duration: 0.4 })
+  .to({}, { duration: 0.5 })
   // Step 5: Screen slides up gracefully to reveal the site
   .to(preloader, {
     yPercent: -100,
