@@ -616,6 +616,9 @@ function setupProductDetailPage() {
   const container = document.getElementById("productDetailContainer");
   if (!container) return;
 
+  const header = document.getElementById("siteHeader");
+  if (header) header.classList.add("header-solid");
+
   const params = new URLSearchParams(window.location.search);
   const id = params.get("id");
   const prod = FEATURED_PRODUCTS.find(p => p.id === id) || FEATURED_PRODUCTS[0];
