@@ -14,12 +14,12 @@ const KATHA_CONFIG = {
   generalEnquiryMessage: "Hello Katha Kids! I loved your collection and would like to see your catalogue."
 };
 
-// 6. Featured Products Data Store (Inspired by Ikrooi & Peekaboo Baby Organics)
+// 6. Featured Products Data Store (Girls-Only 1–6Y Aesthetic Collection)
 const FEATURED_PRODUCTS = [
   {
     id: "prod-1",
     name: "Hakoba Cotton Ruffle Frock",
-    category: "Girls · Organic Cotton",
+    category: "Girls · Soft Girl Era",
     price: 1650,
     tag: "Bestseller",
     tagClass: "tag-bestseller",
@@ -29,14 +29,14 @@ const FEATURED_PRODUCTS = [
   },
   {
     id: "prod-2",
-    name: "Trafalgar Classic Stripe Shirt Set",
-    category: "Boys · Korean Fit",
+    name: "Peony Bow Linen Co-ord Set",
+    category: "Girls · Aesthetic Fit",
     price: 1899,
-    tag: "New",
+    tag: "New Drop",
     tagClass: "tag-new",
-    imagePrimary: "assets/images/prod-2a.jpg",
-    imageHover: "assets/images/prod-2b.jpg",
-    description: "Smart casual striped linen-cotton shirt paired with relaxed comfort shorts for effortless play."
+    imagePrimary: "assets/images/hero-1.jpg",
+    imageHover: "assets/images/cat-girls.jpg",
+    description: "Dreamy linen-cotton ruffled top paired with comfort bloomers for effortless playdates."
   },
   {
     id: "prod-3",
@@ -51,58 +51,58 @@ const FEATURED_PRODUCTS = [
   },
   {
     id: "prod-4",
-    name: "Hello World Organic Romper & Cap",
-    category: "Newborn (0–12M)",
+    name: "Petal Smocked Bubble Romper",
+    category: "Baby Girls (0–12M)",
     price: 1090,
     tag: "100% Organic",
     tagClass: "tag-organic",
-    imagePrimary: "assets/images/prod-4a.jpg",
-    imageHover: "assets/images/prod-4b.jpg",
-    description: "Ultra-gentle bamboo-cotton romper with matching cap and easy snap buttons for tender skin."
+    imagePrimary: "assets/images/insta-1.jpg",
+    imageHover: "assets/images/insta-3.jpg",
+    description: "Ultra-gentle bamboo-cotton smocked romper with matching bow headband for tender skin."
   },
   {
     id: "prod-5",
-    name: "Pup Striped Summer Co-ord Set",
+    name: "Pastel Gingham Summer Co-ord",
     category: "Casual Everyday",
     price: 1390,
-    tag: "Korean Fit",
+    tag: "Gen-Z Pick",
     tagClass: "tag-new",
     imagePrimary: "assets/images/prod-5a.jpg",
     imageHover: "assets/images/prod-5b.jpg",
-    description: "Playful matching top-and-shorts co-ord set in combed cotton designed for all-day movement."
+    description: "Playful matching puff-sleeve top and skirt-shorts set in combed cotton for all-day twirls."
   },
   {
     id: "prod-6",
-    name: "Hop Lil Bunny Corduroy Dungaree",
-    category: "Toddlers (1–3Y)",
+    name: "Lil Bunny Pinafore & Tee Set",
+    category: "Toddler Girls (1–3Y)",
     price: 1950,
     tag: "Trending",
     tagClass: "tag-festive",
-    imagePrimary: "assets/images/prod-6a.jpg",
-    imageHover: "assets/images/prod-6b.jpg",
-    description: "Adorable bunny-pocket overall dungaree with adjustable straps and soft cotton inner tee."
+    imagePrimary: "assets/images/story-1.jpg",
+    imageHover: "assets/images/hero-3.jpg",
+    description: "Adorable pocket pinafore dress with adjustable straps and soft organic cotton inner tee."
   },
   {
     id: "prod-7",
-    name: "Ted Moonlight Bamboo Sleepsuit",
+    name: "Cloud-Soft Floral Sleepsuit",
     category: "Sleep & Comfort",
     price: 1150,
     tag: "Cloud Soft",
     tagClass: "tag-organic",
     imagePrimary: "assets/images/prod-7a.jpg",
     imageHover: "assets/images/prod-7b.jpg",
-    description: "Bedtime perfection made with breathable bamboo-cotton, tagless seams, and two-way zip."
+    description: "Bedtime perfection made with breathable bamboo-cotton, tagless seams, and dreamy prints."
   },
   {
     id: "prod-8",
-    name: "Kesariya Mulmul Festive Kurta Set",
+    name: "Gulab Mulmul Festive Lehenga Set",
     category: "Festive / Ethnic",
-    price: 1999,
+    price: 2199,
     tag: "Festive",
     tagClass: "tag-festive",
-    imagePrimary: "assets/images/prod-8a.jpg",
-    imageHover: "assets/images/prod-8b.jpg",
-    description: "Feather-light festive kurta set with pure mulmul lining so little ones can celebrate freely."
+    imagePrimary: "assets/images/cat-ethnic.jpg",
+    imageHover: "assets/images/cat-party.jpg",
+    description: "Feather-light festive lehenga choli with pure mulmul lining so little girls can twirl freely."
   }
 ];
 
