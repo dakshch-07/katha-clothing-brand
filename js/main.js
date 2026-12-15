@@ -125,6 +125,7 @@ document.addEventListener("DOMContentLoaded", () => {
   setupSmoothScroll();
   setupAnimations();
   setupWhatsAppLinks();
+  setupSmartSearch();
 });
 
 /* ========================================================
@@ -521,4 +522,87 @@ function setupWhatsAppLinks() {
       if (phoneInput) phoneInput.value = "";
     });
   }
+}
+
+/* ========================================================
+   SMART YOUTUBE-STYLE SEARCH & SIMILAR RECOMMENDATIONS
+   ======================================================== */
+function setupSmartSearch() {
+  const openBtn = document.getElementById("headerSearchBtn");
+  const modal = document.getElementById("searchModal");
+  const closeBtn = document.getElementById("searchCloseBtn");
+  const input = document.getElementById("searchModalInput");
+  const resultsEl = document.getElementById("searchResultsList");
+  const labelEl = document.getElementById("searchResultsLabel");
+  const chips = document.querySelectorAll(".search-chip");
+
+  if (!openBtn || !modal || !input || !resultsEl) return;
+
+  function renderItems(items, labelText) {
+    if (labelEl) labelEl.textContent = labelText;
+    resultsEl.innerHTML = items.map(prod => {
+      const msg = `${KATHA_CONFIG.defaultEnquiryMessage}*${prod.name}* (${formatINR(prod.price)}).`;
+      return `
+        <a href="${getWhatsAppLink(msg)}" target="_blank" rel="noopener noreferrer" class="search-result-item">
+          <img src="${prod.imagePrimary}" alt="${prod.name}" loading="lazy">
+          <div class="search-result-meta">
+            <h4>${prod.name}</h4>
+            <p>${prod.category} · ${formatINR(prod.price)}</p>
+            <span class="search-result-wa">Enquire on WhatsApp →</span>
+          </div>
+        </a>
+      `;
+    }).join("");
+  }
+
+  function runSearch(query) {
+    const q = query.trim().toLowerCase();
+    if (!q) {
+      renderItems(FEATURED_PRODUCTS.slice(0, 4), "Trending Girls' Picks ♡");
+      return;
+    }
+
+    const words = q.split(/\s+/);
+    const exact = FEATURED_PRODUCTS.filter(p => {
+      const hay = `${p.name} ${p.category} ${p.tag} ${p.description}`.toLowerCase();
+      return words.every(w => hay.includes(w));
+    });
+
+    if (exact.length > 0) {
+      renderItems(exact, `Showing ${exact.length} match${exact.length > 1 ? 'es' : ''} for "${query}"`);
+    } else {
+      // Smart fallback: show similar/recommended products instead of empty state
+      const partial = FEATURED_PRODUCTS.filter(p => {
+        const hay = `${p.name} ${p.category} ${p.tag} ${p.description}`.toLowerCase();
+        return words.some(w => hay.includes(w));
+      });
+      const fallback = partial.length > 0 ? partial : FEATURED_PRODUCTS.slice(0, 4);
+      renderItems(fallback, `No exact match for "${query}" — you'll love these similar picks ♡`);
+    }
+  }
+
+  openBtn.addEventListener("click", () => {
+    modal.classList.add("active");
+    document.body.classList.add("no-scroll");
+    runSearch(input.value);
+    setTimeout(() => input.focus(), 50);
+  });
+
+  function closeModal() {
+    modal.classList.remove("active");
+    document.body.classList.remove("no-scroll");
+  }
+
+  if (closeBtn) closeBtn.addEventListener("click", closeModal);
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) closeModal();
+  });
+
+  input.addEventListener("input", (e) => runSearch(e.target.value));
+  chips.forEach(chip => {
+    chip.addEventListener("click", () => {
+      input.value = chip.dataset.query || chip.textContent;
+      runSearch(input.value);
+    });
+  });
 }
