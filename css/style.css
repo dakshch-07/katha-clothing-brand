@@ -3004,3 +3004,10 @@ button {
     padding: 18px;
   }
 }
+
+/* Solid navy header for light-background pages like product.html */
+.site-header.header-solid {
+  background: var(--color-navy);
+  padding: 12px 0;
+  border-bottom: 1px solid var(--color-border-dark);
+}
