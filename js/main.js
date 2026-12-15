@@ -332,30 +332,7 @@ function setupMobileMenu() {
    SMOOTH SCROLL (LENIS + ANCHORS)
    ======================================================== */
 function setupSmoothScroll() {
-  // Only enable Lenis on desktop (> 991px). Native mobile scroll is faster and doesn't conflict with ScrollTrigger
-  if (window.innerWidth > 991 && typeof Lenis !== "undefined") {
-    const lenis = new Lenis({
-      duration: 1.2,
-      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-      smoothWheel: true,
-      touchMultiplier: 1.5
-    });
-
-    function raf(time) {
-      lenis.raf(time);
-      requestAnimationFrame(raf);
-    }
-    requestAnimationFrame(raf);
-
-    if (typeof ScrollTrigger !== "undefined") {
-      lenis.on('scroll', ScrollTrigger.update);
-      gsap.ticker.add((time) => {
-        lenis.raf(time * 1000);
-      });
-      gsap.ticker.lagSmoothing(0);
-    }
-  }
-
+  // Use clean native scrolling (avoids Lenis + GSAP double-RAF / touch-scroll jitter)
   // Smooth anchor scrolling
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener("click", function(e) {
