@@ -19,9 +19,10 @@ const FEATURED_PRODUCTS = [
   {
     id: "prod-1",
     name: "Hakoba Cotton Ruffle Frock",
-    category: "Girls · Soft Girl Era",
+    category: "Princess Frocks · Birthday Dress",
     price: 1650,
-    tag: "Bestseller",
+    tag: "Best Seller",
+    group: "Best Seller",
     tagClass: "tag-bestseller",
     imagePrimary: "assets/images/prod-1a.jpg",
     imageHover: "assets/images/prod-1b.jpg",
@@ -30,9 +31,10 @@ const FEATURED_PRODUCTS = [
   {
     id: "prod-2",
     name: "Peony Bow Linen Co-ord Set",
-    category: "Girls · Aesthetic Fit",
+    category: "Everyday Comfort · Co-ords",
     price: 1899,
     tag: "New Drop",
+    group: "New Drop",
     tagClass: "tag-new",
     imagePrimary: "assets/images/hero-1.jpg",
     imageHover: "assets/images/cat-girls.jpg",
@@ -41,9 +43,10 @@ const FEATURED_PRODUCTS = [
   {
     id: "prod-3",
     name: "Charlotte Floral Muslin Dress",
-    category: "Girls Party Wear",
+    category: "Princess Frocks · Party Wear",
     price: 1750,
-    tag: "100% Muslin",
+    tag: "Featuring This Month",
+    group: "Featuring This Month",
     tagClass: "tag-organic",
     imagePrimary: "assets/images/prod-3a.jpg",
     imageHover: "assets/images/prod-3b.jpg",
@@ -52,10 +55,11 @@ const FEATURED_PRODUCTS = [
   {
     id: "prod-4",
     name: "Petal Smocked Bubble Romper",
-    category: "Baby Girls (0–12M)",
+    category: "Everyday Comfort · Baby Girls",
     price: 1090,
-    tag: "100% Organic",
-    tagClass: "tag-organic",
+    tag: "Best Seller",
+    group: "Best Seller",
+    tagClass: "tag-bestseller",
     imagePrimary: "assets/images/insta-1.jpg",
     imageHover: "assets/images/insta-3.jpg",
     description: "Ultra-gentle bamboo-cotton smocked romper with matching bow headband for tender skin."
@@ -63,9 +67,10 @@ const FEATURED_PRODUCTS = [
   {
     id: "prod-5",
     name: "Pastel Gingham Summer Co-ord",
-    category: "Casual Everyday",
+    category: "Everyday Comfort · Pajamas",
     price: 1390,
-    tag: "Gen-Z Pick",
+    tag: "New Drop",
+    group: "New Drop",
     tagClass: "tag-new",
     imagePrimary: "assets/images/prod-5a.jpg",
     imageHover: "assets/images/prod-5b.jpg",
@@ -74,9 +79,10 @@ const FEATURED_PRODUCTS = [
   {
     id: "prod-6",
     name: "Lil Bunny Pinafore & Tee Set",
-    category: "Toddler Girls (1–3Y)",
+    category: "Princess Frocks · Birthday Dress",
     price: 1950,
-    tag: "Trending",
+    tag: "Featuring This Month",
+    group: "Featuring This Month",
     tagClass: "tag-festive",
     imagePrimary: "assets/images/story-1.jpg",
     imageHover: "assets/images/hero-3.jpg",
@@ -84,10 +90,11 @@ const FEATURED_PRODUCTS = [
   },
   {
     id: "prod-7",
-    name: "Cloud-Soft Floral Sleepsuit",
-    category: "Sleep & Comfort",
+    name: "Cloud-Soft Floral Night Suit",
+    category: "Sleep & Comfort · Night Suits",
     price: 1150,
-    tag: "Cloud Soft",
+    tag: "Best Seller",
+    group: "Best Seller",
     tagClass: "tag-organic",
     imagePrimary: "assets/images/prod-7a.jpg",
     imageHover: "assets/images/prod-7b.jpg",
@@ -95,14 +102,15 @@ const FEATURED_PRODUCTS = [
   },
   {
     id: "prod-8",
-    name: "Gulab Mulmul Festive Lehenga Set",
-    category: "Festive / Ethnic",
+    name: "Gulab Mulmul Princess Dress",
+    category: "Princess Frocks · Party Wear",
     price: 2199,
-    tag: "Festive",
+    tag: "New Drop",
+    group: "New Drop",
     tagClass: "tag-festive",
     imagePrimary: "assets/images/cat-ethnic.jpg",
     imageHover: "assets/images/cat-party.jpg",
-    description: "Feather-light festive lehenga choli with pure mulmul lining so little girls can twirl freely."
+    description: "Feather-light festive princess dress with pure mulmul lining so little girls can twirl freely."
   }
 ];
 
@@ -127,16 +135,21 @@ document.addEventListener("DOMContentLoaded", () => {
   setupWhatsAppLinks();
   setupSmartSearch();
   setupProductDetailPage();
+  setupCollectionTabs();
 });
 
 /* ========================================================
    RENDER FEATURED PRODUCTS
    ======================================================== */
-function renderFeaturedProducts() {
+function renderFeaturedProducts(filterGroup = "All") {
   const container = document.getElementById("featuredProductsGrid");
   if (!container) return;
 
-  container.innerHTML = FEATURED_PRODUCTS.map((prod) => {
+  const list = filterGroup === "All"
+    ? FEATURED_PRODUCTS
+    : FEATURED_PRODUCTS.filter(p => p.group === filterGroup);
+
+  container.innerHTML = list.map((prod) => {
     const waEnquiryMsg = `${KATHA_CONFIG.defaultEnquiryMessage} *${prod.name}* (Code: ${prod.id}, Price: ${formatINR(prod.price)}). Can you share available sizes?`;
     const waLink = getWhatsAppLink(waEnquiryMsg);
 
@@ -688,6 +701,21 @@ function setupProductDetailPage() {
       container.querySelectorAll(".pd-size-pill").forEach(p => p.classList.remove("active"));
       pill.classList.add("active");
       waBtn.href = getWaUrl();
+    });
+  });
+}
+
+/* ========================================================
+   COLLECTION FILTER TABS (Best Seller / New Drop / Featuring)
+   ======================================================== */
+function setupCollectionTabs() {
+  const pills = document.querySelectorAll("#collectionFilterPills .filter-pill");
+  if (!pills.length) return;
+  pills.forEach(pill => {
+    pill.addEventListener("click", () => {
+      pills.forEach(p => p.classList.remove("active"));
+      pill.classList.add("active");
+      renderFeaturedProducts(pill.dataset.group || "All");
     });
   });
 }
