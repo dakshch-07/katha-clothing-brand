@@ -137,6 +137,7 @@ document.addEventListener("DOMContentLoaded", () => {
   setupProductDetailPage();
   setupCollectionTabs();
   setupHeroSlider();
+  setupSpaNavigationAndHistory();
 });
 
 /* ========================================================
@@ -187,6 +188,14 @@ function renderFeaturedProducts(filterGroup = "All") {
 function setupPreloader() {
   const preloader = document.getElementById("preloader");
   if (!preloader) return;
+
+  // Show preloader only once per session so navigating back to Home never reloads it
+  if (sessionStorage.getItem("katha_preloader_shown") === "1") {
+    preloader.style.display = "none";
+    document.body.classList.remove("no-scroll");
+    return;
+  }
+  sessionStorage.setItem("katha_preloader_shown", "1");
 
   const tl = gsap.timeline({
     onComplete: () => {
@@ -724,7 +733,12 @@ function setupCollectionTabs() {
 /* ========================================================
    PEEKABOO-STYLE HERO BANNER SLIDER
    ======================================================== */
+let heroSliderTimer = null;
 function setupHeroSlider() {
+  if (heroSliderTimer) {
+    clearInterval(heroSliderTimer);
+    heroSliderTimer = null;
+  }
   const slides = document.querySelectorAll("#pkHeroSlides .pk-hero-slide");
   const dots = document.querySelectorAll("#pkHeroDots .pk-hero-dot");
   const prevBtn = document.getElementById("pkHeroPrev");
@@ -744,5 +758,142 @@ function setupHeroSlider() {
     dot.addEventListener("click", () => goTo(Number(dot.dataset.slide || 0)));
   });
 
-  setInterval(() => goTo(current + 1), 5000);
+  heroSliderTimer = setInterval(() => goTo(current + 1), 5000);
+}
+
+/* ========================================================
+   ZERO-RELOAD SPA NAVIGATION & STEP-WISE BACK BUTTON
+   ======================================================== */
+function setupSpaNavigationAndHistory() {
+  const menuToggle = document.getElementById("mobileToggle");
+  const menuOverlay = document.getElementById("mobileMenuOverlay");
+  const searchModal = document.getElementById("searchModal");
+
+  function closeOverlaysOnly() {
+    if (menuOverlay && menuOverlay.classList.contains("active")) {
+      if (menuToggle) menuToggle.classList.remove("active");
+      menuOverlay.classList.remove("active");
+      document.body.classList.remove("no-scroll");
+    }
+    if (searchModal && searchModal.classList.contains("active")) {
+      searchModal.classList.remove("active");
+      document.body.classList.remove("no-scroll");
+    }
+  }
+
+  // Push history state when opening mobile menu or search modal so Back button closes them first
+  if (menuToggle && menuOverlay) {
+    menuToggle.addEventListener("click", () => {
+      if (menuOverlay.classList.contains("active")) {
+        history.pushState({ kathaModal: "menu" }, "", window.location.href);
+      }
+    });
+  }
+  const searchOpenBtn = document.getElementById("headerSearchBtn");
+  if (searchOpenBtn && searchModal) {
+    searchOpenBtn.addEventListener("click", () => {
+      history.pushState({ kathaModal: "search" }, "", window.location.href);
+    });
+  }
+
+  // Seed initial history guard so stepping back from subpages always stays smooth inside site
+  if (!history.state || !history.state.kathaInit) {
+    history.replaceState({ kathaInit: true, url: window.location.href }, "", window.location.href);
+  }
+
+  let heroIntervalCleared = false;
+  async function navigateToUrl(targetUrl, pushState = true) {
+    const urlObj = new URL(targetUrl, window.location.href);
+    const currentObj = new URL(window.location.href);
+
+    // If clicking the exact same page (e.g. Home -> Home), just close menu and scroll to top without reload
+    const normalizePath = (p) => (p === "/" || p.endsWith("/index.html")) ? "/index.html" : p;
+    if (normalizePath(urlObj.pathname) === normalizePath(currentObj.pathname) && urlObj.search === currentObj.search) {
+      closeOverlaysOnly();
+      if (urlObj.hash) {
+        const el = document.querySelector(urlObj.hash);
+        if (el) el.scrollIntoView({ behavior: "smooth" });
+      } else {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      return;
+    }
+
+    try {
+      const res = await fetch(urlObj.href);
+      if (!res.ok) throw new Error("Fetch failed");
+      const htmlText = await res.text();
+      const doc = new DOMParser().parseFromString(htmlText, "text/html");
+      const newMain = doc.querySelector("main");
+      const curMain = document.querySelector("main");
+      if (!newMain || !curMain) throw new Error("Missing <main>");
+
+      closeOverlaysOnly();
+      curMain.replaceWith(newMain);
+      document.title = doc.title;
+
+      const header = document.getElementById("siteHeader");
+      if (header) {
+        header.classList.remove("header-hidden", "header-solid");
+        if (urlObj.pathname.endsWith("product.html")) {
+          header.classList.add("header-solid");
+        }
+      }
+
+      if (pushState) {
+        history.pushState({ kathaInit: true, url: urlObj.href }, "", urlObj.href);
+      }
+
+      if (urlObj.hash) {
+        const targetEl = document.querySelector(urlObj.hash);
+        if (targetEl) targetEl.scrollIntoView({ behavior: "auto" });
+        else window.scrollTo(0, 0);
+      } else {
+        window.scrollTo(0, 0);
+      }
+
+      // Re-initialize dynamic sections on the newly swapped <main>
+      renderFeaturedProducts();
+      setupWhatsAppLinks();
+      setupProductDetailPage();
+      setupCollectionTabs();
+      if (!heroIntervalCleared) {
+        setupHeroSlider();
+        heroIntervalCleared = true;
+      } else {
+        setupHeroSlider();
+      }
+    } catch (err) {
+      window.location.href = targetUrl;
+    }
+  }
+
+  // Intercept internal .html links for zero-reload navigation
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest("a");
+    if (!link) return;
+    const href = link.getAttribute("href");
+    if (!href || href.startsWith("http") || href.startsWith("mailto:") || href.startsWith("tel:") || href.startsWith("#")) {
+      if (href && href.startsWith("#")) closeOverlaysOnly();
+      return;
+    }
+    if (link.target === "_blank") return;
+
+    if (href.includes(".html") || href === "/") {
+      e.preventDefault();
+      navigateToUrl(link.href, true);
+    }
+  });
+
+  // Handle browser / mobile hardware Back button step-by-step
+  window.addEventListener("popstate", () => {
+    // Step 1: Close open menu or search modal first if active
+    if ((menuOverlay && menuOverlay.classList.contains("active")) ||
+        (searchModal && searchModal.classList.contains("active"))) {
+      closeOverlaysOnly();
+      return;
+    }
+    // Step 2: Otherwise swap back cleanly to the previous page in history without full reload
+    navigateToUrl(window.location.href, false);
+  });
 }
