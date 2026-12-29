@@ -3455,3 +3455,22 @@ button {
     white-space: nowrap;
   }
 }
+
+/* Crisp larger header logo visibility on mobile & desktop */
+.brand-logo-img {
+  height: 52px;
+  width: auto;
+  image-rendering: -webkit-optimize-contrast;
+}
+
+@media (max-width: 991px) {
+  .header-container {
+    grid-template-columns: 36px 1fr 36px;
+  }
+  .brand-logo-img {
+    height: 46px;
+  }
+  .pk-hero-section {
+    padding-top: 66px;
+  }
+}
