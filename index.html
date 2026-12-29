@@ -105,38 +105,43 @@
 
   <main>
     <!-- ========================================================
-         2. HERO SECTION (100vh)
+         2. PEEKABOO-STYLE HERO SLIDER BANNER (Front View)
          ======================================================== -->
-    <section class="hero-section" id="hero">
-      <div class="hero-cosmic-bg"></div>
-      <div class="hero-glow-orb hero-glow-1"></div>
-      <div class="hero-glow-orb hero-glow-2"></div>
-
-      <div class="container">
-        <div class="hero-grid">
-          <!-- Text left 50% -->
-          <div class="hero-text-col">
-            <div class="hero-tag">
-              <span>Kids Fashion ♡</span>
+    <section class="pk-hero-section" id="hero">
+      <div class="pk-hero-viewport">
+        <div class="pk-hero-slides" id="pkHeroSlides">
+          <!-- Slide 1 -->
+          <div class="pk-hero-slide active">
+            <img src="assets/images/hero-1.jpg" alt="For your Little Princess - Katha Girls 0-6 Years" class="pk-hero-img">
+            <div class="pk-hero-scrim"></div>
+            <div class="pk-hero-content">
+              <h1 class="pk-hero-title">For your Little Princess</h1>
+              <p class="pk-hero-sub">every little has a story · 0–6 Years</p>
+              <a href="collections.html" class="pk-hero-btn">Shop Now</a>
             </div>
-            <h1 class="hero-headline">every little has a story.</h1>
-            <p class="hero-subline">
-              Soft, stylish & comfy clothing for 0–6 years. Thoughtfully handcrafted Indian silhouettes tailored for little storytellers, playful days, and cherished family celebrations.
-            </p>
-            <div class="hero-cta-group">
-              <a href="#collections" class="btn btn-gold">
-                <span>Explore Collection</span>
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="5" y1="12" x2="19" y2="12"></line>
-                  <polyline points="12 5 19 12 12 19"></polyline>
-                </svg>
-              </a>
-              <a href="#our-story" class="btn btn-outline-cream">
-                <span>Our Story</span>
-              </a>
+          </div>
+
+          <!-- Slide 2 -->
+          <div class="pk-hero-slide">
+            <img src="assets/images/cat-girls.jpg" alt="Organic Cotton & Mulmul Dresses" class="pk-hero-img">
+            <div class="pk-hero-scrim"></div>
+            <div class="pk-hero-content">
+              <h2 class="pk-hero-title">Softness in Every Thread</h2>
+              <p class="pk-hero-sub">100% Organic Cotton &amp; Pure Mulmul</p>
+              <a href="age-groups.html" class="pk-hero-btn">Shop by Age</a>
             </div>
           </div>
         </div>
+      </div>
+
+      <!-- Slider Controls Bar (< o • >) -->
+      <div class="pk-hero-controls">
+        <button type="button" class="pk-hero-arrow" id="pkHeroPrev" aria-label="Previous slide">‹</button>
+        <div class="pk-hero-dots" id="pkHeroDots">
+          <button type="button" class="pk-hero-dot active" data-slide="0" aria-label="Slide 1"></button>
+          <button type="button" class="pk-hero-dot" data-slide="1" aria-label="Slide 2"></button>
+        </div>
+        <button type="button" class="pk-hero-arrow" id="pkHeroNext" aria-label="Next slide">›</button>
       </div>
     </section>
 

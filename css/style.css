@@ -3212,3 +3212,194 @@ button {
     padding-bottom: 44px !important;
   }
 }
+
+/* ========================================================
+   PEEKABOO-EXACT MOBILE HEADER & PHOTO SLIDER HERO
+   ======================================================== */
+@media (max-width: 991px) {
+  .site-header {
+    background: var(--color-navy);
+    padding: 10px 0;
+    border-bottom: 1px solid var(--color-border-dark);
+  }
+  .header-container {
+    display: grid;
+    grid-template-columns: 44px 1fr 44px;
+    align-items: center;
+  }
+  .header-actions {
+    display: contents;
+  }
+  .mobile-toggle {
+    grid-column: 1;
+    grid-row: 1;
+    justify-self: start;
+    width: 26px;
+    height: 18px;
+  }
+  .brand-logo {
+    grid-column: 2;
+    grid-row: 1;
+    justify-self: center;
+  }
+  .brand-logo-img {
+    height: 40px;
+  }
+  .header-search-btn {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+    width: 36px;
+    height: 36px;
+  }
+}
+
+.pk-hero-section {
+  padding-top: 72px;
+  background: var(--color-offwhite);
+}
+
+.pk-hero-viewport {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.pk-hero-slides {
+  position: relative;
+  width: 100%;
+  height: 480px;
+}
+
+.pk-hero-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.55s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.pk-hero-slide.active {
+  opacity: 1;
+  pointer-events: auto;
+  z-index: 2;
+}
+
+.pk-hero-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 25%;
+}
+
+.pk-hero-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(2, 6, 56, 0.25) 0%, rgba(2, 6, 56, 0.52) 100%);
+}
+
+.pk-hero-content {
+  position: relative;
+  z-index: 3;
+  padding: 0 24px;
+  max-width: 680px;
+}
+
+.pk-hero-title {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 5vw, 3.6rem);
+  font-weight: 500;
+  color: var(--color-cream);
+  line-height: 1.12;
+  margin-bottom: 8px;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.35);
+}
+
+.pk-hero-sub {
+  font-size: clamp(0.92rem, 2vw, 1.15rem);
+  color: rgba(246, 231, 204, 0.92);
+  letter-spacing: 0.06em;
+  margin-bottom: 20px;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
+}
+
+.pk-hero-btn {
+  display: inline-block;
+  background: var(--color-navy);
+  color: var(--color-cream);
+  border: 1.5px solid var(--color-gold);
+  padding: 11px 28px;
+  border-radius: var(--radius-full);
+  font-weight: 700;
+  font-size: 0.92rem;
+  letter-spacing: 0.04em;
+  box-shadow: 0 8px 20px rgba(2, 6, 56, 0.35);
+  transition: all var(--transition-fast);
+}
+
+.pk-hero-btn:hover {
+  background: var(--color-gold);
+  color: var(--color-navy);
+}
+
+.pk-hero-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 10px 0;
+  background: var(--color-white);
+  border-bottom: 1px solid rgba(2, 6, 56, 0.08);
+}
+
+.pk-hero-arrow {
+  font-size: 1.35rem;
+  color: var(--color-navy);
+  padding: 2px 8px;
+  line-height: 1;
+}
+
+.pk-hero-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pk-hero-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1px solid var(--color-navy);
+  background: transparent;
+  padding: 0;
+}
+
+.pk-hero-dot.active {
+  background: var(--color-navy);
+}
+
+@media (max-width: 768px) {
+  .pk-hero-section {
+    padding-top: 61px;
+  }
+  .pk-hero-slides {
+    height: 300px;
+  }
+  .pk-hero-title {
+    font-size: 1.85rem;
+  }
+  .pk-hero-sub {
+    font-size: 0.85rem;
+    margin-bottom: 14px;
+  }
+  .pk-hero-btn {
+    padding: 9px 22px;
+    font-size: 0.84rem;
+  }
+}

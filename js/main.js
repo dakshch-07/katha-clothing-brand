@@ -136,6 +136,7 @@ document.addEventListener("DOMContentLoaded", () => {
   setupSmartSearch();
   setupProductDetailPage();
   setupCollectionTabs();
+  setupHeroSlider();
 });
 
 /* ========================================================
@@ -718,4 +719,30 @@ function setupCollectionTabs() {
       renderFeaturedProducts(pill.dataset.group || "All");
     });
   });
+}
+
+/* ========================================================
+   PEEKABOO-STYLE HERO BANNER SLIDER
+   ======================================================== */
+function setupHeroSlider() {
+  const slides = document.querySelectorAll("#pkHeroSlides .pk-hero-slide");
+  const dots = document.querySelectorAll("#pkHeroDots .pk-hero-dot");
+  const prevBtn = document.getElementById("pkHeroPrev");
+  const nextBtn = document.getElementById("pkHeroNext");
+  if (!slides.length) return;
+
+  let current = 0;
+  function goTo(index) {
+    current = (index + slides.length) % slides.length;
+    slides.forEach((s, i) => s.classList.toggle("active", i === current));
+    dots.forEach((d, i) => d.classList.toggle("active", i === current));
+  }
+
+  if (prevBtn) prevBtn.addEventListener("click", () => goTo(current - 1));
+  if (nextBtn) nextBtn.addEventListener("click", () => goTo(current + 1));
+  dots.forEach(dot => {
+    dot.addEventListener("click", () => goTo(Number(dot.dataset.slide || 0)));
+  });
+
+  setInterval(() => goTo(current + 1), 5000);
 }
