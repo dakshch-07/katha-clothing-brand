@@ -640,7 +640,7 @@ function setupProductDetailPage() {
   document.title = `${prod.name} | कथा (Katha) Kids Fashion`;
 
   let selectedSize = "2–3 Years";
-  const sizes = ["1–2 Years", "2–3 Years", "3–4 Years", "4–5 Years", "5–6 Years"];
+  const sizes = ["0–12 Months", "1–2 Years", "2–3 Years", "3–4 Years", "4–5 Years", "5–6 Years"];
 
   function getWaUrl() {
     const msg = `${KATHA_CONFIG.defaultEnquiryMessage}*${prod.name}* (Size: ${selectedSize}, Price: ${formatINR(prod.price)}). Please share availability!`;
@@ -662,7 +662,7 @@ function setupProductDetailPage() {
         <div class="product-cat" style="margin-top:10px;">${prod.category}</div>
         <h1 class="pd-title">${prod.name}</h1>
         <div class="pd-price">${formatINR(prod.price)}</div>
-        <p class="pd-desc">${prod.description} Crafted with breathable, skin-friendly natural yarns, tagless seams, and a comfort-first fit tailored for little girls aged 1–6 years.</p>
+        <p class="pd-desc">${prod.description} Crafted with breathable, skin-friendly natural yarns, tagless seams, and a comfort-first fit tailored for little girls aged 0–6 years.</p>
 
         <span class="pd-size-label">Select Age / Size:</span>
         <div class="pd-sizes" id="pdSizes">
