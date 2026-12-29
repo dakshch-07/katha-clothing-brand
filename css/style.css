@@ -3011,3 +3011,174 @@ button {
   padding: 12px 0;
   border-bottom: 1px solid var(--color-border-dark);
 }
+
+/* ========================================================
+   PEEKABOO-INSPIRED COLLECTION STRUCTURE
+   ======================================================== */
+.announcement-bar {
+  background: var(--color-navy-dark);
+  color: var(--color-gold);
+  text-align: center;
+  padding: 7px 16px;
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  border-bottom: 1px solid rgba(217, 183, 126, 0.2);
+  position: relative;
+  z-index: 120;
+}
+
+.site-header {
+  top: 0;
+}
+
+/* Dual Split Feature Banners (Peekaboo "For your Baby Girl" style) */
+.dual-banner-section {
+  padding: 56px 0 24px;
+  background: var(--color-offwhite);
+}
+
+.dual-banner-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.dual-banner-card {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: block;
+  background: var(--color-white);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid rgba(2, 6, 56, 0.06);
+  transition: transform var(--transition-smooth), box-shadow var(--transition-smooth);
+}
+
+.dual-banner-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-md);
+}
+
+.dual-banner-img-wrap {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+.dual-banner-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.dual-banner-card:hover .dual-banner-img-wrap img {
+  transform: scale(1.05);
+}
+
+.dual-banner-footer {
+  padding: 18px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--color-white);
+}
+
+.dual-banner-footer h3 {
+  font-family: var(--font-heading);
+  font-size: 1.45rem;
+  color: var(--color-navy);
+  font-weight: 600;
+}
+
+.dual-banner-footer span {
+  color: var(--color-gold);
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+/* Peekaboo Clean Collection-List Cards (Caption below image) */
+.pk-collection-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 24px;
+  border-bottom: 1px solid rgba(2, 6, 56, 0.08);
+  padding-bottom: 12px;
+}
+
+.pk-collection-header h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
+  color: var(--color-navy);
+  font-weight: 500;
+}
+
+.pk-view-all {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--color-navy);
+  letter-spacing: 0.04em;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Why Organic / Why Katha Editorial Block */
+.why-organic-section {
+  background: var(--color-white);
+  padding: 72px 0;
+  border-top: 1px solid rgba(2, 6, 56, 0.06);
+  border-bottom: 1px solid rgba(2, 6, 56, 0.06);
+}
+
+.why-organic-box {
+  max-width: 820px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.why-organic-box h2 {
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 3.4vw, 2.8rem);
+  color: var(--color-navy);
+  margin-bottom: 16px;
+}
+
+.why-organic-box p {
+  font-size: 1.02rem;
+  line-height: 1.75;
+  color: #4f5365;
+  margin-bottom: 24px;
+}
+
+@media (max-width: 768px) {
+  .announcement-bar {
+    font-size: 0.68rem;
+    padding: 5px 10px;
+  }
+  .dual-banner-section {
+    padding: 28px 0 12px;
+  }
+  .dual-banner-grid {
+    gap: 10px;
+  }
+  .dual-banner-footer {
+    padding: 10px 12px;
+  }
+  .dual-banner-footer h3 {
+    font-size: 0.95rem;
+    line-height: 1.2;
+  }
+  .pk-collection-header {
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+  }
+  .pk-collection-header h2 {
+    font-size: 1.45rem;
+  }
+  .why-organic-section {
+    padding: 40px 0;
+  }
+  .why-organic-box p {
+    font-size: 0.9rem;
+  }
+}
