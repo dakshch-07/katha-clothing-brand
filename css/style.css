@@ -3403,3 +3403,55 @@ button {
     font-size: 0.84rem;
   }
 }
+
+/* ========================================================
+   MOBILE HORIZONTAL SCROLL STRIPS (NO VERTICAL STRETCH)
+   ======================================================== */
+@media (max-width: 768px) {
+  .age-cards-grid,
+  .cat-grid,
+  .products-grid {
+    display: flex !important;
+    flex-direction: row !important;
+    overflow-x: auto !important;
+    scroll-snap-type: x mandatory;
+    gap: 10px !important;
+    padding-bottom: 10px !important;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .age-cards-grid::-webkit-scrollbar,
+  .cat-grid::-webkit-scrollbar,
+  .products-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .age-card,
+  .cat-tile,
+  .product-card {
+    flex: 0 0 43% !important;
+    min-width: 148px !important;
+    max-width: 175px !important;
+    scroll-snap-align: start;
+  }
+
+  .cat-tile {
+    height: 145px !important;
+  }
+
+  .filter-pills {
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    justify-content: flex-start !important;
+    padding-bottom: 6px;
+    scrollbar-width: none;
+  }
+  .filter-pills::-webkit-scrollbar {
+    display: none;
+  }
+  .filter-pill {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+}
