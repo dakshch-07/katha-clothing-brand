@@ -14,103 +14,103 @@ const KATHA_CONFIG = {
   generalEnquiryMessage: "Hello Katha Kids! I loved your collection and would like to see your catalogue."
 };
 
-// 6. Featured Products Data Store (Girls-Only 1–6Y Aesthetic Collection)
+// 6. Featured Products Data Store (Katha Boutique Girls-Only 0–6Y Collection)
 const FEATURED_PRODUCTS = [
   {
     id: "prod-1",
-    name: "Hakoba Cotton Ruffle Frock",
+    name: "Blush Pink Sequin Princess Gown",
     category: "Princess Frocks · Birthday Dress",
-    price: 1650,
+    price: 2650,
     tag: "Best Seller",
     group: "Best Seller",
     tagClass: "tag-bestseller",
-    imagePrimary: "assets/images/prod-1a.jpg",
-    imageHover: "assets/images/prod-1b.jpg",
-    description: "Handpicked breathable hakoba cotton frock with delicate ruffle sleeves and soft mulmul lining."
+    imagePrimary: "assets/images/boutique/pink-sequin-princess.jpg",
+    imageHover: "assets/images/boutique/pink-tutu-train-front.jpg",
+    description: "Sparkling pastel pink sequin bodice with layered organza ruffles, sheer flutter sleeves, and matching floral tiara headband."
   },
   {
     id: "prod-2",
-    name: "Peony Bow Linen Co-ord Set",
-    category: "Everyday Comfort · Co-ords",
-    price: 1899,
+    name: "Midnight Black Sequin Party Dress",
+    category: "Princess Frocks · Party Wear",
+    price: 2899,
     tag: "New Drop",
     group: "New Drop",
     tagClass: "tag-new",
-    imagePrimary: "assets/images/hero-1.jpg",
-    imageHover: "assets/images/cat-girls.jpg",
-    description: "Dreamy linen-cotton ruffled top paired with comfort bloomers for effortless playdates."
+    imagePrimary: "assets/images/boutique/black-sequin-front.jpg",
+    imageHover: "assets/images/boutique/black-sequin-back.jpg",
+    description: "Show-stopping jet black sequin tulle dress with sheer long puff sleeves, pearl-center waist bow, and matching tulle headband."
   },
   {
     id: "prod-3",
-    name: "Charlotte Floral Muslin Dress",
+    name: "Ivory Pearl Sequin Princess Dress",
     category: "Princess Frocks · Party Wear",
-    price: 1750,
+    price: 2550,
     tag: "Featuring This Month",
     group: "Featuring This Month",
     tagClass: "tag-organic",
-    imagePrimary: "assets/images/prod-3a.jpg",
-    imageHover: "assets/images/prod-3b.jpg",
-    description: "Airy organic muslin dress with whimsical flutter sleeves and gentle elasticated bodice."
+    imagePrimary: "assets/images/boutique/white-sequin-dress.jpg",
+    imageHover: "assets/images/boutique/white-rosette-front.jpg",
+    description: "Dreamy ivory tulle gown encrusted with shimmer sequins, sculpted ruffled skirt, and delicate crystal tiara headband."
   },
   {
     id: "prod-4",
-    name: "Petal Smocked Bubble Romper",
-    category: "Everyday Comfort · Baby Girls",
-    price: 1090,
+    name: "Champagne Gold Sequin Bow Dress",
+    category: "Princess Frocks · Birthday Dress",
+    price: 2950,
     tag: "Best Seller",
     group: "Best Seller",
     tagClass: "tag-bestseller",
-    imagePrimary: "assets/images/insta-1.jpg",
-    imageHover: "assets/images/insta-3.jpg",
-    description: "Ultra-gentle bamboo-cotton smocked romper with matching bow headband for tender skin."
+    imagePrimary: "assets/images/boutique/gold-sequin-dress.jpg",
+    imageHover: "assets/images/boutique/pink-sequin-princess.jpg",
+    description: "Radiant champagne gold sequin gown with puff sleeves, pearl-centered satin waist bow, and matching sequin bow headband."
   },
   {
     id: "prod-5",
-    name: "Pastel Gingham Summer Co-ord",
-    category: "Everyday Comfort · Pajamas",
-    price: 1390,
+    name: "Snow White 3D Rosette Cape Dress",
+    category: "Princess Frocks · Party Wear",
+    price: 2790,
     tag: "New Drop",
     group: "New Drop",
     tagClass: "tag-new",
-    imagePrimary: "assets/images/prod-5a.jpg",
-    imageHover: "assets/images/prod-5b.jpg",
-    description: "Playful matching puff-sleeve top and skirt-shorts set in combed cotton for all-day twirls."
+    imagePrimary: "assets/images/boutique/white-rosette-front.jpg",
+    imageHover: "assets/images/boutique/white-rosette-back.jpg",
+    description: "Hand-crafted white 3D rosette voluminous skirt with pleated tulle bodice, flowing sheer cape, back satin bow, and floral headband."
   },
   {
     id: "prod-6",
-    name: "Lil Bunny Pinafore & Tee Set",
+    name: "Crimson Red 3D Rosette Cape Gown",
     category: "Princess Frocks · Birthday Dress",
-    price: 1950,
+    price: 2850,
     tag: "Featuring This Month",
     group: "Featuring This Month",
     tagClass: "tag-festive",
-    imagePrimary: "assets/images/story-1.jpg",
-    imageHover: "assets/images/hero-3.jpg",
-    description: "Adorable pocket pinafore dress with adjustable straps and soft organic cotton inner tee."
+    imagePrimary: "assets/images/boutique/red-rosette-front.jpg",
+    imageHover: "assets/images/boutique/red-rosette-back.jpg",
+    description: "Vibrant crimson red 3D rosette skirt paired with draped tulle cape, back satin bow, and matching pearl floral headband."
   },
   {
     id: "prod-7",
-    name: "Cloud-Soft Floral Night Suit",
-    category: "Sleep & Comfort · Night Suits",
-    price: 1150,
+    name: "Rose Petal One-Shoulder Train Gown",
+    category: "Princess Frocks · Birthday Dress",
+    price: 3150,
     tag: "Best Seller",
     group: "Best Seller",
-    tagClass: "tag-organic",
-    imagePrimary: "assets/images/prod-7a.jpg",
-    imageHover: "assets/images/prod-7b.jpg",
-    description: "Bedtime perfection made with breathable bamboo-cotton, tagless seams, and dreamy prints."
+    tagClass: "tag-bestseller",
+    imagePrimary: "assets/images/boutique/pink-tutu-train-front.jpg",
+    imageHover: "assets/images/boutique/pink-tutu-train-back-1.jpg",
+    description: "Whimsical one-shoulder pink and white ruffled tulle dress with statement pearl-centered satin back bow and cascading royal train."
   },
   {
     id: "prod-8",
-    name: "Gulab Mulmul Princess Dress",
+    name: "Pastel Bow Tulle Trail Dress",
     category: "Princess Frocks · Party Wear",
-    price: 2199,
+    price: 2999,
     tag: "New Drop",
     group: "New Drop",
     tagClass: "tag-festive",
-    imagePrimary: "assets/images/cat-ethnic.jpg",
-    imageHover: "assets/images/cat-party.jpg",
-    description: "Feather-light festive princess dress with pure mulmul lining so little girls can twirl freely."
+    imagePrimary: "assets/images/boutique/pink-tutu-train-back-2.jpg",
+    imageHover: "assets/images/boutique/pink-tutu-train-back-1.jpg",
+    description: "Heirloom birthday couture gown featuring blush pink tulle bloom on shoulder, oversized satin bow, and soft cotton lining inside."
   }
 ];
 
